@@ -1,0 +1,7 @@
+# Exact versions the Python tests are run with, on Python 3.11.5. Two tests compare these with a registered record.
+#   python -m pip install -r requirements-lock.txt -e . --no-deps   (see docs/TESTING.md)
+numpy==2.0.2
+scipy==1.15.2
+matplotlib==3.11.2
+psutil==7.2.2
+pytest==9.1.1

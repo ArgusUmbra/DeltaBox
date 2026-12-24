@@ -1,0 +1,39 @@
+{
+ "schema": "deltabox.evidence.raw_catalog/1",
+ "description": "INVENTED EXAMPLE, not a record of real recordings. Shows the format: identity = (run id, file name, size, SHA-256).",
+ "source": {
+  "audit_records": "results/processed/storage_audit_20261106/raw_verification.jsonl",
+  "audit_records_sha256": "69517c75b68faea3ae84cb5116c7d12125d32e23529a1ff6ef36f666ce0fd882",
+  "basis": "none: these entries are invented",
+  "cross_check_with_run_manifests": {
+   "agree": 3,
+   "not_listed_in_run_manifest": 2
+  }
+ },
+ "runs": {
+  "20990101_000000_example_a": {
+   "iq.u8": {
+    "size": 13,
+    "sha256": "336615242ddcd7b1b94da7f21bbb8232d7fa442fea60add2dd23fea4066ea199"
+   },
+   "log.txt": {
+    "size": 15,
+    "sha256": "928fc2c4697d97d8781d4271811aba5c33021af25317c8842562b3a76f810930"
+   },
+   "manifest.json": {
+    "size": 21,
+    "sha256": "64e9d4e090397e3f77c88f8f0baecd98e6d73cfd412dbcd07a07bacf29ee630d"
+   }
+  },
+  "20990101_000001_example_b": {
+   "manifest.json": {
+    "size": 21,
+    "sha256": "64e9d4e090397e3f77c88f8f0baecd98e6d73cfd412dbcd07a07bacf29ee630d"
+   },
+   "retunes.jsonl": {
+    "size": 21,
+    "sha256": "1a076ee015236c3c0bea296d610e18793b4284a9c5435829f38be4fae343a785"
+   }
+  }
+ }
+}

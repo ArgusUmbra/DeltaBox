@@ -1,0 +1,3 @@
+{"_doc": "deltabox-bench retune --device RX-A --config configs/baseline.json : full API-latency baseline (tests A-E, idle + streaming)",
+ "rate": 2048000, "modes": "idle,stream", "tests": "A,B,C,D,E", "steps": "100000,50000,20000,10000",
+ "section": "88.0-90.0", "repeats": 100, "long_seconds": 60, "pacing": 0.0, "cold_cycles": 5, "gain": "auto"}

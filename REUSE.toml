@@ -1,0 +1,29 @@
+# Licence of each file, by path. File headers are not used for most sources because some files are pinned by hash.
+version = 1
+
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "2026 ArgusUmbra and DeltaBox contributors"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+# Original DeltaBox files that carried this tag before the project licence was chosen. They stay GPL-2.0-or-later.
+[[annotations]]
+path = [
+  "android/app/src/main/cpp/rtlsdr_sysdev.c",
+  "android/app/src/main/cpp/dbx_jni.c",
+  "android/app/src/main/cpp/dbx_m21_jni.c",
+]
+SPDX-FileCopyrightText = "2026 ArgusUmbra and DeltaBox contributors"
+SPDX-License-Identifier = "GPL-2.0-or-later"
+
+# Gradle wrapper, unmodified
+[[annotations]]
+path = ["android/gradlew", "android/gradlew.bat", "android/gradle/wrapper/**"]
+SPDX-FileCopyrightText = "the Gradle authors"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Navigation icons that match Google's Material icon shapes
+[[annotations]]
+path = "android/app/src/main/res/drawable/ic_nav_*.xml"
+SPDX-FileCopyrightText = "Google LLC"
+SPDX-License-Identifier = "Apache-2.0"

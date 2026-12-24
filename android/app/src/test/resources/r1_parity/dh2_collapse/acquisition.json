@@ -1,0 +1,9 @@
+{
+ "verifier": "fixture stub",
+ "verdict": "PASS",
+ "criteria": {
+  "session": {
+   "complete": true
+  }
+ }
+}

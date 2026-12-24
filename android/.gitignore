@@ -1,0 +1,10 @@
+# local build state (project-local on the Windows workstation; see tools/guarded_build.py)
+.gradle/
+.kotlin/
+local.properties
+app/.cxx/
+build/
+*.apk
+*.keystore
+.build-guard/
+apk_archive/

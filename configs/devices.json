@@ -1,0 +1,10 @@
+{
+ "roles": {
+  "RX-A": "PCIROOT(0)#PCI(0000)#USBROOT(0)#USB(1)",
+  "RX-B": "PCIROOT(0)#PCI(0000)#USBROOT(0)#USB(2)",
+  "USB-HUBA-P1": "PCIROOT(0)#PCI(0000)#USBROOT(0)#USB(1)",
+  "USB-HUBB-P4": "PCIROOT(0)#PCI(0000)#USBROOT(0)#USB(3)",
+  "USB-HUBA-OUTER-P2": "PCIROOT(0)#PCI(0000)#USBROOT(0)#USB(4)"
+ },
+ "note": "EXAMPLE port paths: run discover to record your own. Identity = physical USB port path, because the receivers' EEPROM serials can be duplicated. Keep each dongle in the same hub port, or run discover again."
+}

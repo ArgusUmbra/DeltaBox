@@ -1,0 +1,196 @@
+{
+ "hard_limit_failures": [],
+ "promotion": {
+  "blocked": false,
+  "reasons": [],
+  "review_required": false
+ },
+ "receiver_fault_slots": [],
+ "slot_class_counts": {
+  "ACQUISITION_INVALID": 0,
+  "DEGRADED_EVIDENCE": 0,
+  "HEALTHY": 11,
+  "HEALTHY_WITH_RF_CHANGE": 0,
+  "INSUFFICIENT_DATA": 0,
+  "RECEIVER_FAULT": 0
+ },
+ "slots": {
+  "1": {
+   "RX-A": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "RX-B": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "rf_change": "NOT_EVALUATED (no calibrated VPR layer)",
+   "slot_class": "HEALTHY"
+  },
+  "10": {
+   "RX-A": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "RX-B": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "rf_change": "NOT_EVALUATED (no calibrated VPR layer)",
+   "slot_class": "HEALTHY"
+  },
+  "11": {
+   "RX-A": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "RX-B": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "rf_change": "NOT_EVALUATED (no calibrated VPR layer)",
+   "slot_class": "HEALTHY"
+  },
+  "2": {
+   "RX-A": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "RX-B": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "rf_change": "NOT_EVALUATED (no calibrated VPR layer)",
+   "slot_class": "HEALTHY"
+  },
+  "3": {
+   "RX-A": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "RX-B": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "rf_change": "NOT_EVALUATED (no calibrated VPR layer)",
+   "slot_class": "HEALTHY"
+  },
+  "4": {
+   "RX-A": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "RX-B": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "rf_change": "NOT_EVALUATED (no calibrated VPR layer)",
+   "slot_class": "HEALTHY"
+  },
+  "5": {
+   "RX-A": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "RX-B": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "rf_change": "NOT_EVALUATED (no calibrated VPR layer)",
+   "slot_class": "HEALTHY"
+  },
+  "6": {
+   "RX-A": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "RX-B": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "rf_change": "NOT_EVALUATED (no calibrated VPR layer)",
+   "slot_class": "HEALTHY"
+  },
+  "7": {
+   "RX-A": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "RX-B": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "rf_change": "NOT_EVALUATED (no calibrated VPR layer)",
+   "slot_class": "HEALTHY"
+  },
+  "8": {
+   "RX-A": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "RX-B": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "rf_change": "NOT_EVALUATED (no calibrated VPR layer)",
+   "slot_class": "HEALTHY"
+  },
+  "9": {
+   "RX-A": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "RX-B": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "rf_change": "NOT_EVALUATED (no calibrated VPR layer)",
+   "slot_class": "HEALTHY"
+  }
+ },
+ "version": "receiver_health_rules/1"
+}

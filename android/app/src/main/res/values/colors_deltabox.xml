@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- DeltaBox visual tokens aligned with Aural Umbra (Phase 4A/4B) -->
+
+    <!-- Core surfaces -->
+    <color name="dbx_bg">#07090C</color>
+    <color name="dbx_panel">#0D1117</color>
+    <color name="dbx_inset">#0A0E13</color>
+    <color name="dbx_muted">#121821</color>
+
+    <!-- Structure -->
+    <color name="dbx_divider">#202936</color>
+
+    <!-- Typography -->
+    <color name="dbx_text">#F4F7FA</color>
+    <color name="dbx_text_dim">#8C99A8</color>
+
+    <!-- Brand signal light -->
+    <color name="dbx_brand">#BFEAFF</color>
+    <color name="dbx_brand_600">#D6F2FF</color>
+    <color name="dbx_brand_700">#EAF9FF</color>
+    <color name="dbx_on_brand">#071016</color>
+    <color name="dbx_link">#9FDFFF</color>
+
+    <!-- Semantic health / status colors (strictly separate from receiver identity) -->
+    <color name="dbx_ok">#6ED6A5</color>
+    <color name="dbx_warn">#E8B96A</color>
+    <color name="dbx_err">#E56363</color>
+
+    <!-- Receiver identity colors (always paired with explicit RX-A / RX-B labels) -->
+    <color name="dbx_rx_a">#BFEAFF</color>
+    <color name="dbx_rx_b">#B39AFF</color>
+    <color name="dbx_rx_a_tint">#1A2833</color>
+    <color name="dbx_rx_b_tint">#211C33</color>
+</resources>

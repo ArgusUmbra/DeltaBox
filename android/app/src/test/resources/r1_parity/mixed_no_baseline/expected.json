@@ -1,0 +1,579 @@
+{
+ "hard_limit_failures": [],
+ "promotion": {
+  "blocked": true,
+  "reasons": [
+   "confirmed deaf dwell(s): RX-B slot 4"
+  ],
+  "review_required": true
+ },
+ "receiver_fault_slots": [
+  [
+   "RX-B",
+   4
+  ],
+  [
+   "RX-B",
+   9
+  ]
+ ],
+ "slot_class_counts": {
+  "ACQUISITION_INVALID": 6,
+  "DEGRADED_EVIDENCE": 9,
+  "HEALTHY": 3,
+  "HEALTHY_WITH_RF_CHANGE": 2,
+  "INSUFFICIENT_DATA": 2,
+  "RECEIVER_FAULT": 2
+ },
+ "slots": {
+  "1": {
+   "RX-A": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "RX-B": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "rf_change": "NOT_EVALUATED (no calibrated VPR layer)",
+   "slot_class": "HEALTHY"
+  },
+  "10": {
+   "RX-A": {
+    "class": "DEGRADED_EVIDENCE",
+    "flags": [
+     [
+      "DEGRADED_EVIDENCE",
+      "clipping: max block clipped fraction 0.0012",
+      "clipping:RX-A:slot10"
+     ]
+    ],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "RX-B": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "rf_change": "NOT_EVALUATED (no calibrated VPR layer)",
+   "slot_class": "DEGRADED_EVIDENCE"
+  },
+  "11": {
+   "RX-A": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "tuner register read unreliable (read error or R0 != 0x69)",
+    "tuner_state": "NOT_EVALUABLE"
+   },
+   "RX-B": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "rf_change": "DIFFERENTIAL",
+   "slot_class": "HEALTHY_WITH_RF_CHANGE"
+  },
+  "12": {
+   "RX-A": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "RX-B": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "no tuner telemetry recorded",
+    "tuner_state": "NOT_EVALUABLE"
+   },
+   "rf_change": "COMMON_MODE",
+   "slot_class": "HEALTHY_WITH_RF_CHANGE"
+  },
+  "13": {
+   "RX-A": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "tuner register read unreliable (read error or R0 != 0x69)",
+    "tuner_state": "NOT_EVALUABLE"
+   },
+   "RX-B": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "rf_change": null,
+   "slot_class": "HEALTHY"
+  },
+  "14": {
+   "RX-A": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "RX-B": {
+    "class": "DEGRADED_EVIDENCE",
+    "flags": [
+     [
+      "DEGRADED_EVIDENCE",
+      "ring fill 9000000 B > 50% in second 3",
+      "timing:RX-B:sec3"
+     ]
+    ],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "rf_change": "NOT_EVALUATED (no calibrated VPR layer)",
+   "slot_class": "DEGRADED_EVIDENCE"
+  },
+  "15": {
+   "RX-A": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "RX-B": {
+    "class": "DEGRADED_EVIDENCE",
+    "flags": [
+     [
+      "DEGRADED_EVIDENCE",
+      "ring fill 9000000 B > 50% in second 3",
+      "timing:RX-B:sec3"
+     ]
+    ],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "rf_change": "NOT_EVALUATED (no calibrated VPR layer)",
+   "slot_class": "DEGRADED_EVIDENCE"
+  },
+  "16": {
+   "RX-A": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "RX-B": {
+    "class": "DEGRADED_EVIDENCE",
+    "flags": [
+     [
+      "DEGRADED_EVIDENCE",
+      "ring fill 9000000 B > 50% in second 3",
+      "timing:RX-B:sec3"
+     ]
+    ],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "rf_change": "NOT_EVALUATED (no calibrated VPR layer)",
+   "slot_class": "DEGRADED_EVIDENCE"
+  },
+  "17": {
+   "RX-A": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "RX-B": {
+    "class": "DEGRADED_EVIDENCE",
+    "flags": [
+     [
+      "DEGRADED_EVIDENCE",
+      "ring fill 9000000 B > 50% in second 3",
+      "timing:RX-B:sec3"
+     ]
+    ],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "rf_change": "NOT_EVALUATED (no calibrated VPR layer)",
+   "slot_class": "DEGRADED_EVIDENCE"
+  },
+  "18": {
+   "RX-A": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "RX-B": {
+    "class": "DEGRADED_EVIDENCE",
+    "flags": [
+     [
+      "DEGRADED_EVIDENCE",
+      "ring fill 9000000 B > 50% in second 3",
+      "timing:RX-B:sec3"
+     ]
+    ],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "rf_change": "NOT_EVALUATED (no calibrated VPR layer)",
+   "slot_class": "DEGRADED_EVIDENCE"
+  },
+  "19": {
+   "RX-A": {
+    "class": "ACQUISITION_INVALID",
+    "flags": [
+     [
+      "ACQUISITION_INVALID",
+      "late callback (> 30.0 ms) in second 4",
+      "acq:RX-A:sec4"
+     ]
+    ],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "RX-B": {
+    "class": "DEGRADED_EVIDENCE",
+    "flags": [
+     [
+      "DEGRADED_EVIDENCE",
+      "ring fill 9000000 B > 50% in second 3",
+      "timing:RX-B:sec3"
+     ]
+    ],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "rf_change": "NOT_EVALUATED (no calibrated VPR layer)",
+   "slot_class": "ACQUISITION_INVALID"
+  },
+  "2": {
+   "RX-A": {
+    "class": "DEGRADED_EVIDENCE",
+    "flags": [
+     [
+      "DEGRADED_EVIDENCE",
+      "2 control-transfer error(s) in the retune",
+      "timing:RX-A:slot2"
+     ]
+    ],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "RX-B": {
+    "class": "DEGRADED_EVIDENCE",
+    "flags": [
+     [
+      "DEGRADED_EVIDENCE",
+      "request lateness 25.3 ms > 20.0 ms",
+      "timing:RX-B:slot2"
+     ]
+    ],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "rf_change": "NOT_EVALUATED (no calibrated VPR layer)",
+   "slot_class": "DEGRADED_EVIDENCE"
+  },
+  "20": {
+   "RX-A": {
+    "class": "ACQUISITION_INVALID",
+    "flags": [
+     [
+      "ACQUISITION_INVALID",
+      "slot status RETUNE_FAILED",
+      "acq:RX-A:slot20"
+     ],
+     [
+      "ACQUISITION_INVALID",
+      "late callback (> 30.0 ms) in second 4",
+      "acq:RX-A:sec4"
+     ]
+    ],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "RX-B": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "rf_change": "NOT_EVALUATED (no calibrated VPR layer)",
+   "slot_class": "ACQUISITION_INVALID"
+  },
+  "21": {
+   "RX-A": {
+    "class": "ACQUISITION_INVALID",
+    "flags": [
+     [
+      "ACQUISITION_INVALID",
+      "late callback (> 30.0 ms) in second 4",
+      "acq:RX-A:sec4"
+     ]
+    ],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "RX-B": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "rf_change": "NOT_EVALUATED (no calibrated VPR layer)",
+   "slot_class": "ACQUISITION_INVALID"
+  },
+  "22": {
+   "RX-A": {
+    "class": "ACQUISITION_INVALID",
+    "flags": [
+     [
+      "ACQUISITION_INVALID",
+      "late callback (> 30.0 ms) in second 4",
+      "acq:RX-A:sec4"
+     ]
+    ],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "RX-B": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "rf_change": "NOT_EVALUATED (no calibrated VPR layer)",
+   "slot_class": "ACQUISITION_INVALID"
+  },
+  "23": {
+   "RX-A": {
+    "class": "ACQUISITION_INVALID",
+    "flags": [
+     [
+      "ACQUISITION_INVALID",
+      "late callback (> 30.0 ms) in second 4",
+      "acq:RX-A:sec4"
+     ],
+     [
+      "INSUFFICIENT_DATA",
+      "no shared-valid dual slot",
+      "data:slot23"
+     ]
+    ],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "RX-B": {
+    "class": "INSUFFICIENT_DATA",
+    "flags": [
+     [
+      "INSUFFICIENT_DATA",
+      "no shared-valid dual slot",
+      "data:slot23"
+     ]
+    ],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "rf_change": "NOT_EVALUATED (no calibrated VPR layer)",
+   "slot_class": "ACQUISITION_INVALID"
+  },
+  "24": {
+   "RX-A": {
+    "class": "ACQUISITION_INVALID",
+    "flags": [
+     [
+      "ACQUISITION_INVALID",
+      "late callback (> 30.0 ms) in second 4",
+      "acq:RX-A:sec4"
+     ],
+     [
+      "INSUFFICIENT_DATA",
+      "no shared-valid dual slot",
+      "data:slot24"
+     ]
+    ],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "RX-B": {
+    "class": "INSUFFICIENT_DATA",
+    "flags": [
+     [
+      "INSUFFICIENT_DATA",
+      "no shared-valid dual slot",
+      "data:slot24"
+     ]
+    ],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "rf_change": "NOT_EVALUATED (no calibrated VPR layer)",
+   "slot_class": "ACQUISITION_INVALID"
+  },
+  "3": {
+   "RX-A": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "RX-B": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "rf_change": "NOT_EVALUATED (no calibrated VPR layer)",
+   "slot_class": "HEALTHY"
+  },
+  "4": {
+   "RX-A": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "RX-B": {
+    "class": "RECEIVER_FAULT",
+    "flags": [
+     [
+      "RECEIVER_FAULT",
+      "DH-1 DEAF_DWELL (confirmed deaf dwell; observation invalid)",
+      "equipment:RX-B:slot4"
+     ]
+    ],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "rf_change": "NOT_EVALUATED (no calibrated VPR layer)",
+   "slot_class": "RECEIVER_FAULT"
+  },
+  "5": {
+   "RX-A": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "RX-B": {
+    "class": "DEGRADED_EVIDENCE",
+    "flags": [
+     [
+      "DEGRADED_EVIDENCE",
+      "clock bracket violation",
+      "timing:RX-B:slot5"
+     ]
+    ],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "rf_change": "NOT_EVALUATED (no calibrated VPR layer)",
+   "slot_class": "DEGRADED_EVIDENCE"
+  },
+  "6": {
+   "RX-A": {
+    "class": "INSUFFICIENT_DATA",
+    "flags": [
+     [
+      "INSUFFICIENT_DATA",
+      "no shared-valid dual slot",
+      "data:slot6"
+     ]
+    ],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "RX-B": {
+    "class": "INSUFFICIENT_DATA",
+    "flags": [
+     [
+      "INSUFFICIENT_DATA",
+      "no shared-valid dual slot",
+      "data:slot6"
+     ]
+    ],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "rf_change": "NOT_EVALUATED (no calibrated VPR layer)",
+   "slot_class": "INSUFFICIENT_DATA"
+  },
+  "7": {
+   "RX-A": {
+    "class": "DEGRADED_EVIDENCE",
+    "flags": [
+     [
+      "DEGRADED_EVIDENCE",
+      "unexpected divider (review): div_num 5 = nominal 6 -1 (VCO fine tune 3, R4 raw 0x2b)",
+      "equipment:RX-A:slot7"
+     ]
+    ],
+    "tuner_detail": "div_num 5 = nominal 6 -1 (VCO fine tune 3, R4 raw 0x2b)",
+    "tuner_state": "UNEXPECTED_DIVIDER"
+   },
+   "RX-B": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "rf_change": "NOT_EVALUATED (no calibrated VPR layer)",
+   "slot_class": "DEGRADED_EVIDENCE"
+  },
+  "8": {
+   "RX-A": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "RX-B": {
+    "class": "INSUFFICIENT_DATA",
+    "flags": [
+     [
+      "INSUFFICIENT_DATA",
+      "< 3 complete blocks",
+      "data:RX-B:slot8"
+     ]
+    ],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "rf_change": "NOT_EVALUATED (no calibrated VPR layer)",
+   "slot_class": "INSUFFICIENT_DATA"
+  },
+  "9": {
+   "RX-A": {
+    "class": "HEALTHY",
+    "flags": [],
+    "tuner_detail": "div_num 4 nominal (fine tune 2)",
+    "tuner_state": "OK"
+   },
+   "RX-B": {
+    "class": "RECEIVER_FAULT",
+    "flags": [
+     [
+      "RECEIVER_FAULT",
+      "PLL not locked at librtlsdr's checks (tuning unverified)",
+      "equipment:RX-B:slot9"
+     ],
+     [
+      "RECEIVER_FAULT",
+      "unexpected divider corroborated by failed lock: div_num 3 = nominal 2 +1 (VCO fine tune 1, R4 raw 0x17)",
+      "equipment:RX-B:slot9"
+     ]
+    ],
+    "tuner_detail": "div_num 3 = nominal 2 +1 (VCO fine tune 1, R4 raw 0x17)",
+    "tuner_state": "UNEXPECTED_DIVIDER"
+   },
+   "rf_change": "NOT_EVALUATED (no calibrated VPR layer)",
+   "slot_class": "RECEIVER_FAULT"
+  }
+ },
+ "version": "receiver_health_rules/1"
+}

@@ -1,0 +1,29 @@
+{
+ "id": "M4.1-BASELINE/1",
+ "declared": "Phase 010O, prospective: applies to M4.1 (0.4.1-m4 and later) baseline and investigation sessions",
+ "source": "a sealed BES session: purpose BASELINE, protocol M4-DS1, recorded on hardware (not simulated)",
+ "acquisition": "verify_android_dual_sweep_session.py verdict PASS: the M4-DS1 (= M3-DS1) synchronised-sweep criteria, unchanged",
+ "max_insufficient_fraction": 0.05,
+ "insufficient_frequencies": "never usable for channel-specific comparison: a VPR result at an INSUFFICIENT frequency is INCONCLUSIVE",
+ "max_age_hours": 24.0,
+ "must_match": [
+  "sweep_sha256",
+  "dwell_ms",
+  "settle_ms",
+  "sample_rate",
+  "gain_tenth_db_rx_a",
+  "gain_tenth_db_rx_b",
+  "agc",
+  "usb_buf_len",
+  "block_samples",
+  "fft_size",
+  "exclusion_bytes",
+  "tuner_type_rx_a",
+  "tuner_type_rx_b",
+  "setup_label"
+ ],
+ "floor_shift_db": 3.0,
+ "placement_or_rf_change": "requires a new baseline: the operator declares it with a new setup label; a receiver noise floor more than floor_shift_db from the baseline reference makes the baseline incompatible",
+ "replacement": "a failed BES never replaces the last valid baseline (app registry, BaselineRegistry)",
+ "override": "none: an ineligible or incompatible baseline is never accepted"
+}

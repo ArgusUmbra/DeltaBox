@@ -1,0 +1,39 @@
+osmocom rtl-sdr 2.0.3 test build for Delta Box Phase 2 Task 6B
+(benchmark use only; loaded explicitly by the Delta Box harness via --tools; NOT installed, NOT a system or USB driver)
+
+x64\rtlsdr.dll
+  sha256        7f61e3b5e949781c19d6c82432ad35503fa2e9df5e5968ecf2fc339c0b4af3d3
+  size          1,195,111 bytes (includes DWARF debug sections)
+  machine       x64 (PE32+)
+  imports       KERNEL32.dll + api-ms-win-crt-* (Windows Universal CRT) only
+                no libusb-1.0.dll, no libgcc / winpthread DLLs (libusb static, -static-libgcc -static)
+
+osmocom rtl-sdr source
+  official      https://gitea.osmocom.org/sdr/rtl-sdr   (mirror https://github.com/osmocom/rtl-sdr)
+  release tag   v2.0.3  (annotated tag object 84dbe7e49025c0f1cb50893c2548116d642bf705)
+  commit        797f8143266d983c56d8f35d2d442527529dd8a5 "Release 2.0.3" (2026-08-12)
+                tag -> commit verified with git ls-remote against both hosts on 2026-10-17
+  local tree    third_party\osmocom-rtl-sdr (clean, unmodified)
+  build         CMake (Ninja), CMAKE_BUILD_TYPE=Release, target `rtlsdr` (shared) only,
+                CMAKE_SHARED_LINKER_FLAGS="-static-libgcc -static";
+                pkg-config restricted to the local libusb build (PKG_CONFIG_LIBDIR)
+                CMake reported "Building for version: 2.0.3 / 2.0.3"
+  output        librtlsdr.dll (MinGW naming), copied here byte-identical as rtlsdr.dll
+
+libusb (statically linked)
+  version       1.0.30
+  tarball       https://github.com/libusb/libusb/releases/download/v1.0.30/libusb-1.0.30.tar.bz2
+  tarball sha256 fea36f34f9156400209595e300840767ab1a385ede1dc7ee893015aea9c6dbaf
+  verified      libusb/ source tree identical (ignoring CRLF from git autocrlf) to official git tag v1.0.30,
+                commit 87a55632db62c9bdc58cd31d3ccfa673f1bb017f; only extra file: generated Makefile.in
+  build         configure --enable-static --disable-shared --disable-examples-build --disable-tests-build
+                make RC="windres --use-temp-file"   (windres pipe workaround; affects only the version resource)
+
+toolchain (pre-installed MSYS2 at C:\msys64; nothing installed, updated or reconfigured)
+  gcc.exe (Rev13, Built by MSYS2 project) 15.2.0   [MSYS2 UCRT64 environment]
+  cmake version 4.2.3
+  TMP/TEMP pointed at drivers\_build\tmp for the build shell only
+
+unchanged reference driver (A arm)
+  rtl-sdr-tools\x64\rtlsdr.dll
+  sha256        0fa7f8bf4b7e07918a0a9e98228007cccac3109dbaac7497e116e416135d58a5 (rtl-sdr-blog, v0.6.0-131-gaed0)

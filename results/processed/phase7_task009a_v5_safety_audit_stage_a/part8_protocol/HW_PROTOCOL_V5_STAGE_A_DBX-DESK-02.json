@@ -1,0 +1,391 @@
+{
+ "schema": "deltabox.sweep.protocol/v5",
+ "protocol_id": "HW_PROTOCOL_V5_STAGE_A_DBX-DESK-02",
+ "status": "PUBLIC COPY: reference station, session identifiers and port paths are placeholders, so hashes differ from the registered original. FROZEN 2026-11-04 (Phase 009A) - NOT AUTHORISED.  Executable only by deltabox.sweep.v5.hw_run with an operator authorisation record naming THIS file's sha256 and the run, after the operator confirms DBX-DESK-02 unchanged and a QUALIFIED recording drive.  v5 has never acquired RF; nothing here claims it passed.",
+ "purpose": "first live v5 receiver test: intentionally short and bounded (about 131 s of recorded sweep)",
+ "history": {
+  "v4_protocol": {
+   "file": "results/processed/phase6_task008u_bounded_live_monitor/part7_protocol/HW_PROTOCOL_V4_LIVE_MONITOR_DBX-DESK-02.json",
+   "sha256": "b05b4f0e933125d792e8692d160826d4e36a9cabf5fdde208cd3ad3194071d3d",
+   "verdict": "PASS (Phase 008V, H1-H4, v4 engine)",
+   "note": "context only: v4 hardware behaviour (lateness p99 1.1-1.3 ms, callback gap max 10.3-12.9 ms, 0-15 sample-loss steps per 10 s run, retune RC errors 3-4 per run all recovered, gains P1 37 / OUTER-P2 87 in every run)"
+  },
+  "preserved": [
+   "005B v0.2 NOT VALIDATED / NO-GO",
+   "007F-D Variant C NO-GO",
+   "008H legacy 50 ms PASS / 25 ms NO-GO",
+   "008M v2 D1/D2 PASS",
+   "the fixed-frequency CAB and passive radar: unchanged, not run",
+   "008T v3 live-monitor test NO-GO (amendment 1, exhausted)",
+   "008V v4 hardware PASS",
+   "v4 protocol b05b4f0e unchanged"
+  ]
+ },
+ "physical_configuration": {
+  "id": "DBX-DESK-02",
+  "setup_record": "results/processed/phase6_task008k_dbx_desk_02_calibration/setup/SETUP_RECORD_DBX-DESK-02.json",
+  "operator_confirmation_required": "both V3 receivers on the registered ports, V-dipoles 34 in feedpoint height, 17 in centre-to-centre, unchanged elements and cables, monitor unplugged"
+ },
+ "hardware": {
+  "receivers": {
+   "USB-HUBA-P1": "PCIROOT(0)#PCI(0000)#USBROOT(0)#USB(1)",
+   "USB-HUBA-OUTER-P2": "PCIROOT(0)#PCI(0000)#USBROOT(0)#USB(4)"
+  },
+  "driver": {
+   "path": "drivers/osmocom-2.0.3/x64/rtlsdr.dll",
+   "sha256": "7f61e3b5e949781c19d6c82432ad35503fa2e9df5e5968ecf2fc339c0b4af3d3"
+  },
+  "receiver_model": "RTL-SDR Blog V3 (two, registered roles)",
+  "expected_gains_tenth_db": {
+   "USB-HUBA-P1": 37,
+   "USB-HUBA-OUTER-P2": 87
+  },
+  "gain_procedure": "benchmarks.retune.pick_gain_band once per session after the start reference (the 008V procedure); the session stops before streaming if a chosen gain is more than 1 tuner-gain step from the expected value (rtl_source.check_gain)",
+  "gain_tolerance_steps": 1,
+  "receiver_hub": "the registered powered hub of DBX-DESK-02 (unchanged)",
+  "recording_drive": "a removable drive QUALIFIED by removable.qualify_drive (recommended rate >= 1.5 x write rate, longest stall <= 10 s, exact read-back), connected to a DIRECT PC USB port, not the receivers' hub (hub sharing is Stage B)"
+ },
+ "settings": {
+  "rate": 1024000,
+  "dwell_s": 0.025,
+  "sweep": "hybrid_v2.plan_sweep defaults (88.0-108.0 MHz, 100 kHz, bounce, 2 passes, 57 windows, 402 slots per cycle)",
+  "segment_s": 60.0,
+  "spool_mode": "reference",
+  "spool_cap_bytes": 262144000,
+  "reserve_bytes": 536870912,
+  "stream_stall_s": 1.0,
+  "iq_ring_bytes": 67108864,
+  "high_water": 0.9,
+  "mock_content": "noise:1"
+ },
+ "runs": [
+  {
+   "id": "A1",
+   "cycles": 1,
+   "purpose": "receiver startup, one 10.05 s cycle, reference monitoring"
+  },
+  {
+   "id": "A2",
+   "cycles": 6,
+   "settings": {
+    "spool_mode": "extract"
+   },
+   "purpose": "60.3 s continuous across cycles, extract spool 250 MB (copy availability, reclaim)"
+  },
+  {
+   "id": "A3",
+   "cycles": 6,
+   "faults": {
+    "monitor_crash_at_window": 341
+   },
+   "expected_monitor_restarts": 1,
+   "purpose": "60.3 s; the monitor process is killed on its LAST window (341): detection, restart, DRAIN_ACK"
+  }
+ ],
+ "order": "A1, A2, A3 in one session of the operator; each starts only if the previous run's verdict is PASS; one attempt per run (enforced: hw_run marks the run attempted before opening receivers)",
+ "preflight_operator": [
+  "DBX-DESK-02 physical configuration unchanged (operator confirmation)",
+  "both receivers on their registered hub ports; no other SDR software running",
+  "recording drive qualified; its qualification report sha256 and volume serial in the authorisation record",
+  "free space on the recording drive >= 6 GB",
+  "process list recorded (never stopped)"
+ ],
+ "commands": {
+  "qualify": "python -c \"from deltabox.sweep.v5 import removable as R; import json; print(json.dumps(R.qualify_drive('<drive root>', volume_serial='<serial>')))\" > qualification.json",
+  "run": "PYTHONPATH=src .venv/Scripts/python -m deltabox.sweep.v5.hw_run --protocol <this file> --sha256 <sha256> --record <operator authorisation record> --run A1|A2|A3 --volume <drive root>",
+  "evaluate": "PYTHONPATH=src .venv/Scripts/python results/processed/phase7_task009a_v5_safety_audit_stage_a/part8_protocol/evaluate_v5_stage_a.py <this file> <out.json> <session dir> [...]"
+ },
+ "criteria": {
+  "lateness_p99_ms_max": 1.5,
+  "lateness_max_ms_max": 10.0,
+  "callback_gap_ms_max": 30.0,
+  "loss_steps_per_min_total_max": 135.0,
+  "failed_windows_max": 0,
+  "gain_max_abs_diff_tenth_db": 0,
+  "live_observation_min": 0.99,
+  "post_run_verified_min": 0.6,
+  "spool_copy_min": 0.99,
+  "rss_mb_max_per_process": 400.0,
+  "cpu_core_fraction_max": {
+   "acquisition": 0.5,
+   "recorder": 0.5,
+   "monitor": 1.0
+  },
+  "ring_fill_max": 0.5,
+  "fsync_ms_max": 2000.0,
+  "notes": {
+   "lateness": "008V v4: p99 1.1-1.3 ms, max <= 3.0 ms",
+   "callback_gap": "amendment-1 absolute allowance 30 ms (008V max 12.9 ms)",
+   "loss": "both receivers per minute; 008V worst run 15 steps per 10.05 s, x6 x1.5",
+   "post_run_verified": "slots whose loss certification is withheld are LIVE_UNCERTAIN, not failures; 008V v4 reconciliation verified 71 %; floor 0.60",
+   "integrity": "0 INCONSISTENT, 0 mismatches, every acquired byte recorded, read-back verified, accounting complete: no allowance"
+  }
+ },
+ "groups": {
+  "G": "gates (backend, ports, driver, ownership, references, gains, rate)",
+  "T": "timing (slots executed, lateness, USB callback gaps)",
+  "L": "sample loss, refused transfers",
+  "R": "retunes (failed windows, abort, frequency attribution)",
+  "I": "integrity (state, read-back, reconcile, reassembly, accounting)",
+  "M": "monitoring (DRAIN_ACK, restarts, live observation, verified fraction, spool)",
+  "X": "resources (RSS, CPU, ring fill, fsync)"
+ },
+ "stopping_conditions": [
+  "any pin, protocol, authorisation, drive-qualification or volume check fails: the run does not start",
+  "a gate fails at start (driver, ownership, reference, rate, gain): no streaming; verdict INCONCLUSIVE (setup changed); no further run",
+  "any FAIL state during a run (receiver lost or stalled, backpressure, storage lost, disk full, write error, recorder death or drain timeout, engine abort): stop; that run NO-GO; no further run",
+  "a run's evaluation is NO-GO: stop; no further run",
+  "A3 is the last run in all cases",
+  "a NO-GO or INCONCLUSIVE exhausts this protocol's authorisation; any further hardware test needs a new frozen protocol"
+ ],
+ "verdicts": {
+  "PASS": "A1, A2 and A3 present and every check of every run holds",
+  "NO-GO": "any T, L, R, I, M or X check fails in any run",
+  "INCONCLUSIVE": "a G (gate) check fails: the setup or environment differs from the predeclared one",
+  "INCOMPLETE": "a required run is missing for any other reason"
+ },
+ "interpretation": "a PASS means the v5 engine ran 131 s of recorded sweep on the registered receivers within these limits in one session; it is NOT a sustained-operation, single-hub or removable-media endurance result (Stages B and C)",
+ "source_pins": {
+  "src/deltabox/sweep/v5/__init__.py": {
+   "sha256": "837824d32fbc0247e5f753c2aca2445b3a4e77a6e25948496604f32217ba6964",
+   "sha256_lf": "837824d32fbc0247e5f753c2aca2445b3a4e77a6e25948496604f32217ba6964",
+   "git_blob_lf": "9f31f6b18c43b6f65d2986d5f81c85227d2f5cce",
+   "bytes": 1372
+  },
+  "src/deltabox/sweep/v5/acquisition.py": {
+   "sha256": "c29e2eb511a6dd85ec65e2513f4254ad99a01868a6deb33d10da4b4c3167afc9",
+   "sha256_lf": "c29e2eb511a6dd85ec65e2513f4254ad99a01868a6deb33d10da4b4c3167afc9",
+   "git_blob_lf": "2347870fdc8527f6f465bdbd9211b5b4fd20d3ea",
+   "bytes": 19476
+  },
+  "src/deltabox/sweep/v5/app.py": {
+   "sha256": "e28d41131c01b8419ca15f3cb21b89f2c1aa7fc896f42b42db72010dc7f7060b",
+   "sha256_lf": "e28d41131c01b8419ca15f3cb21b89f2c1aa7fc896f42b42db72010dc7f7060b",
+   "git_blob_lf": "c5d0567e5ec7f5c520850e97a8d4cd796fc49988",
+   "bytes": 7399
+  },
+  "src/deltabox/sweep/v5/hw_run.py": {
+   "sha256": "eedb1cecd5930ffc07ffd0613d416c4b492f78ad58ce38d347267e2b1be4fccb",
+   "sha256_lf": "eedb1cecd5930ffc07ffd0613d416c4b492f78ad58ce38d347267e2b1be4fccb",
+   "git_blob_lf": "41a3b45d07fe2018811ad37d3e3a0a1be85f78f2",
+   "bytes": 6502
+  },
+  "src/deltabox/sweep/v5/journal.py": {
+   "sha256": "54496ec9715124b75123a8b9e87dbbd127d91f153493ed7a5c9eeda14cab3010",
+   "sha256_lf": "54496ec9715124b75123a8b9e87dbbd127d91f153493ed7a5c9eeda14cab3010",
+   "git_blob_lf": "82da14c0b6fb04902e2d0e55e78e5fed2a33674f",
+   "bytes": 1264
+  },
+  "src/deltabox/sweep/v5/monitor.py": {
+   "sha256": "a04053967cdf1006479677d2ee31ec1d492a1c33a0e161336d857f954b03d1ec",
+   "sha256_lf": "a04053967cdf1006479677d2ee31ec1d492a1c33a0e161336d857f954b03d1ec",
+   "git_blob_lf": "ad53129d7155dce583cf786e99d0159ab7576270",
+   "bytes": 15679
+  },
+  "src/deltabox/sweep/v5/reconcile.py": {
+   "sha256": "4ed4e7982ace2db091afdc7a8ed6f15d38b270df541449d567f1d8b4d2a4841f",
+   "sha256_lf": "4ed4e7982ace2db091afdc7a8ed6f15d38b270df541449d567f1d8b4d2a4841f",
+   "git_blob_lf": "e3c1167d29f2dd3d775cbe205055bc6e4c1f2654",
+   "bytes": 20569
+  },
+  "src/deltabox/sweep/v5/reconcile_stream.py": {
+   "sha256": "68caf5fb17ca06a28a0acb9b029deed100ea2da0f5df3cb42f76a9407fc08a34",
+   "sha256_lf": "68caf5fb17ca06a28a0acb9b029deed100ea2da0f5df3cb42f76a9407fc08a34",
+   "git_blob_lf": "51089c405fc2ddfbdb899a1354a056794fc2ce1d",
+   "bytes": 26595
+  },
+  "src/deltabox/sweep/v5/recorder.py": {
+   "sha256": "bfaa39e5217ac15d57a50e016e02b02cbd8a13aed8c30d537718d2344cd65a20",
+   "sha256_lf": "bfaa39e5217ac15d57a50e016e02b02cbd8a13aed8c30d537718d2344cd65a20",
+   "git_blob_lf": "f7a1fb1f3b7d824cbb68553e123e7e3d8db4b992",
+   "bytes": 16095
+  },
+  "src/deltabox/sweep/v5/recover.py": {
+   "sha256": "3eae6c62a7f9dc75bf442e2c28c311b59da9d00a0f2c3ea7dae86717405b5433",
+   "sha256_lf": "3eae6c62a7f9dc75bf442e2c28c311b59da9d00a0f2c3ea7dae86717405b5433",
+   "git_blob_lf": "66114b297ef8b2a9b16aa011e86574f3cde9c0b5",
+   "bytes": 3374
+  },
+  "src/deltabox/sweep/v5/removable.py": {
+   "sha256": "213f51344c8230c13e5e83101bc5481cdf6af0b131ac68d4eed0da33117697f2",
+   "sha256_lf": "213f51344c8230c13e5e83101bc5481cdf6af0b131ac68d4eed0da33117697f2",
+   "git_blob_lf": "737c3b272eadb88e6bb8ae0c1e5adc6beeb80458",
+   "bytes": 19685
+  },
+  "src/deltabox/sweep/v5/rtl_source.py": {
+   "sha256": "9199132f2f14e1cb62eca9a317f954a3cc1078b5b765aaf4282aca8acd7d1b29",
+   "sha256_lf": "9199132f2f14e1cb62eca9a317f954a3cc1078b5b765aaf4282aca8acd7d1b29",
+   "git_blob_lf": "ad8b6eacca0e529ec3a1bd619ba5d044521aca6c",
+   "bytes": 16968
+  },
+  "src/deltabox/sweep/v5/session.py": {
+   "sha256": "0a0ea0eb168f08556ab64ddb68c8329ee2071f7f5d6ab92479200eb9340fd9fe",
+   "sha256_lf": "0a0ea0eb168f08556ab64ddb68c8329ee2071f7f5d6ab92479200eb9340fd9fe",
+   "git_blob_lf": "f5b7d8cacd05c2be585fcfa56e88d917448dfa88",
+   "bytes": 3573
+  },
+  "src/deltabox/sweep/v5/shm.py": {
+   "sha256": "5d8f1f61b20d349cd335a5bffe17bc318a2ba6d40379679c57405c7f3e230d50",
+   "sha256_lf": "5d8f1f61b20d349cd335a5bffe17bc318a2ba6d40379679c57405c7f3e230d50",
+   "git_blob_lf": "c41fd527b7442ce41e4cadcf7562611555ece470",
+   "bytes": 8333
+  },
+  "src/deltabox/sweep/v5/source_sim.py": {
+   "sha256": "fe14cdaa805c578d2109cfe19c818c965bb271e38da284b909c6f14d322d710f",
+   "sha256_lf": "fe14cdaa805c578d2109cfe19c818c965bb271e38da284b909c6f14d322d710f",
+   "git_blob_lf": "78e414329dfb2c74eb4f544bfe49aac159658f77",
+   "bytes": 2561
+  },
+  "src/deltabox/sweep/v5/storage.py": {
+   "sha256": "60ad26fa199452fceaade5b0ddcf7b10d9aa27b4f5bedb3d981d35b2e0a6b6f1",
+   "sha256_lf": "60ad26fa199452fceaade5b0ddcf7b10d9aa27b4f5bedb3d981d35b2e0a6b6f1",
+   "git_blob_lf": "d26468a21cb51fddcb7c3eff7561a75be083e483",
+   "bytes": 7879
+  },
+  "src/deltabox/sweep/v5/supervisor.py": {
+   "sha256": "5f440c41357c189023acabb3db5435bc0eccf04d13e673c6870c67cf066876a7",
+   "sha256_lf": "5f440c41357c189023acabb3db5435bc0eccf04d13e673c6870c67cf066876a7",
+   "git_blob_lf": "685c91e999ec2e1d11b01e28e49ec399794230a3",
+   "bytes": 25038
+  },
+  "src/deltabox/sweep/loss_bounded.py": {
+   "sha256": "dd3b6bfe8c50627b47c3bd45a5424c70b1b013a823fb835f8ce829918df34ab1",
+   "sha256_lf": "dd3b6bfe8c50627b47c3bd45a5424c70b1b013a823fb835f8ce829918df34ab1",
+   "git_blob_lf": "41b5a3551c557f99093097dcd5e6754dca73fa6c",
+   "bytes": 9301
+  },
+  "src/deltabox/sweep/attribution_v2.py": {
+   "sha256": "c35f2b648544d5e32fd1024fedcf31ef0749d2d5e603a3770db37664809755f3",
+   "sha256_lf": "2eb6b69a37dd97eb88b8c6f0cddd63a721c54910850e057cc16539a0341f1f0f",
+   "git_blob_lf": "fed5baf9c689c0b7c84e7ba1cf7857e62144236d",
+   "bytes": 30189
+  },
+  "src/deltabox/sweep/spool_v3.py": {
+   "sha256": "71bff5c6126112fe711b3e3b1d3e5564ed5f74d47a93fbc3cca0a35c674a828e",
+   "sha256_lf": "71bff5c6126112fe711b3e3b1d3e5564ed5f74d47a93fbc3cca0a35c674a828e",
+   "git_blob_lf": "6e4a9619c1b124bf34dc64d83d9cd3dce0d719d2",
+   "bytes": 9415
+  },
+  "src/deltabox/sweep/live_monitor.py": {
+   "sha256": "3d6959ef47ba4c260c05bd6bbc5e1467b40a6120630c9583dfdc2ff3b68aa87e",
+   "sha256_lf": "3d6959ef47ba4c260c05bd6bbc5e1467b40a6120630c9583dfdc2ff3b68aa87e",
+   "git_blob_lf": "30fdfb0db822539aecd834dc2f73d6e957c70ec6",
+   "bytes": 15527
+  },
+  "src/deltabox/sweep/obs_stream.py": {
+   "sha256": "13fba92655b01c72be48f0bbf42ff4c8d72f344a54897e56363b50a599ab3e29",
+   "sha256_lf": "13fba92655b01c72be48f0bbf42ff4c8d72f344a54897e56363b50a599ab3e29",
+   "git_blob_lf": "c1d1fe1cc1da96712c9bf0eb6882beb5b53af3aa",
+   "bytes": 20127
+  },
+  "src/deltabox/sweep/health.py": {
+   "sha256": "1bb9927aaf4f446b2d08704a44f7f25fd9c1dc854d60e1c64ea83544a00d5b4f",
+   "sha256_lf": "b0a15f3e890987dd044e6a28cc541feee08da6df8fd194809f3c38ac7816441d",
+   "git_blob_lf": "3d3fa91f229555fc682928f41818c47913acd505",
+   "bytes": 17406
+  },
+  "src/deltabox/sweep/tuning.py": {
+   "sha256": "5883add352e669f8c07e9ac513d17f0a283160772cf7e7da9e905eb17cc62cb7",
+   "sha256_lf": "4f4c135bd88d3b5bf595d89b6e5f1ff984c2aff62028cf697fc0729aaca4039c",
+   "git_blob_lf": "d21e85a9ba29d293dc87f5f9d94b93e256cd94b7",
+   "bytes": 10852
+  },
+  "src/deltabox/sweep/hybrid_v2.py": {
+   "sha256": "38661f6f2032232643c864c4c82e917918edfe4f19643e162c221440ae7233c9",
+   "sha256_lf": "cf3c277922984bfd06639044056f6c42876770e62b86229202bc1f701b76f9f6",
+   "git_blob_lf": "752286cb1ec88edf296824ad893ac75eb3bb8abc",
+   "bytes": 9160
+  },
+  "src/deltabox/sweep/windows.py": {
+   "sha256": "cb735b2831317923d1afcf52b656005d50929e645098b5e158de11155659a019",
+   "sha256_lf": "cb735b2831317923d1afcf52b656005d50929e645098b5e158de11155659a019",
+   "git_blob_lf": "71482ba2f8a5e0dd307fe6c487c12bdb1e03f999",
+   "bytes": 3889
+  },
+  "src/deltabox/sweep/plan.py": {
+   "sha256": "648f0b15f40a28cddda879f9e6379ca4f85418ea6ef2cdab75f3b68c639e3f1d",
+   "sha256_lf": "648f0b15f40a28cddda879f9e6379ca4f85418ea6ef2cdab75f3b68c639e3f1d",
+   "git_blob_lf": "3b4e6508c5262032168c57d8735317c512c59c2d",
+   "bytes": 4506
+  },
+  "src/deltabox/sweep/sim.py": {
+   "sha256": "7d56c7d14a556ddbf04337038606f980f9f4de8525dfe4109b668d8ad1faa1c8",
+   "sha256_lf": "30bd32f20a296226aa489f586f7f09dccc8bb51bdc82371309d221b4f2817f63",
+   "git_blob_lf": "363cee10ddaa36bd7bf806eeaf9b982165362f2c",
+   "bytes": 7265
+  },
+  "src/deltabox/sweep/clock_anchor.py": {
+   "sha256": "e99ef5dfac12e941a5e57f6e37e716686b719206b68c56ca60b13a1cae5a18cc",
+   "sha256_lf": "e99ef5dfac12e941a5e57f6e37e716686b719206b68c56ca60b13a1cae5a18cc",
+   "git_blob_lf": "981049c3392aa1b8bc9f8d916a350fd1fdf352f5",
+   "bytes": 5330
+  },
+  "src/deltabox/sweep/safe_hybrid.py": {
+   "sha256": "962de8213f852b9714fbb78baa6cfbfdd1e2f9a0621760415c23e6e9e48609d6",
+   "sha256_lf": "962de8213f852b9714fbb78baa6cfbfdd1e2f9a0621760415c23e6e9e48609d6",
+   "git_blob_lf": "659894a7d4086e320a3bcdc95df1c2030d8b51f9",
+   "bytes": 9401
+  },
+  "src/deltabox/dsp/settle.py": {
+   "sha256": "519e3e1f96cd6bb089624e9584b02ee200c39759b4b733202bce0772e3d0b86d",
+   "sha256_lf": "519e3e1f96cd6bb089624e9584b02ee200c39759b4b733202bce0772e3d0b86d",
+   "git_blob_lf": "ad9fdd2ddc115897d7b250cfc134cdf13ec2f1ff",
+   "bytes": 12197
+  },
+  "src/deltabox/cli_dual.py": {
+   "sha256": "6765713a649da4acd6e99ad3fa62316a20b69a8b87d2516985e5693ecf3608eb",
+   "sha256_lf": "6765713a649da4acd6e99ad3fa62316a20b69a8b87d2516985e5693ecf3608eb",
+   "git_blob_lf": "c444bffb5a9bcb7e053f8c8e8b00342c4d41af47",
+   "bytes": 42467
+  },
+  "src/deltabox/benchmarks/retune.py": {
+   "sha256": "9df68f540bff6614473bf73d390c0873b8d557cf0b2a0dc08abd80cd6e294723",
+   "sha256_lf": "9df68f540bff6614473bf73d390c0873b8d557cf0b2a0dc08abd80cd6e294723",
+   "git_blob_lf": "e9fd9032df04114fab22f480d1ca9fdbf2357390",
+   "bytes": 7073
+  },
+  "src/deltabox/devices/rtlsdr.py": {
+   "sha256": "880a4ec4a7a88dab530994a576b0f298a65754370847b96f4f669fdb615d7c06",
+   "sha256_lf": "880a4ec4a7a88dab530994a576b0f298a65754370847b96f4f669fdb615d7c06",
+   "git_blob_lf": "d3d96b0d4094b77541caccf361b4f594bf6e8324",
+   "bytes": 9099
+  },
+  "src/deltabox/devices/registry.py": {
+   "sha256": "655ead85920a1fdb1a100a0cf522290dcbcf91fd52ebbe8e235d32fbbc7f165a",
+   "sha256_lf": "655ead85920a1fdb1a100a0cf522290dcbcf91fd52ebbe8e235d32fbbc7f165a",
+   "git_blob_lf": "8218b75d6cc0dfc668f01cbdd426725457039c96",
+   "bytes": 2880
+  },
+  "src/deltabox/devices/identity.py": {
+   "sha256": "a9bfd1aba09db7aa757027cb86173fe46c9daedad90b067192dfcf2b4fff1bf8",
+   "sha256_lf": "a9bfd1aba09db7aa757027cb86173fe46c9daedad90b067192dfcf2b4fff1bf8",
+   "git_blob_lf": "daed063816c947ab6c54a47afd9f2bea416369d2",
+   "bytes": 5310
+  },
+  "configs/devices.json": {
+   "sha256": "a8860b49ca8f581fd66773345855d4035e388ee3559c9fadaa81e2b8bccbe67e",
+   "sha256_lf": "3145a5d4dfee403f8ad7fbae787cc37cbf5be51e284fba4aa7f00297de9782ff",
+   "git_blob_lf": "addf55a07c6cb711ac2554e6e91be9c4b6203876",
+   "bytes": 874
+  },
+  "drivers/osmocom-2.0.3/x64/rtlsdr.dll": {
+   "sha256": "7f61e3b5e949781c19d6c82432ad35503fa2e9df5e5968ecf2fc339c0b4af3d3",
+   "sha256_lf": "d9f84decc63a5a318243c839f10689aa86d821495ee85d402ede951a1c7fa4a6",
+   "git_blob_lf": "91633674f9c418b736bb62c01ef8214cc1a27eb5",
+   "bytes": 1195111
+  },
+  "results/processed/phase6_task008k_dbx_desk_02_calibration/setup/SETUP_RECORD_DBX-DESK-02.json": {
+   "sha256": "0c197f938e27863e8736aa1272b0381222bd399222e80870f447244c548ba4ae",
+   "sha256_lf": "0c197f938e27863e8736aa1272b0381222bd399222e80870f447244c548ba4ae",
+   "git_blob_lf": "1e9e57a22447c733a99d6a02767b099454fb5e95",
+   "bytes": 1853
+  },
+  "results/processed/phase7_task009a_v5_safety_audit_stage_a/part8_protocol/evaluate_v5_stage_a.py": {
+   "sha256": "61b9d42823eca7130e491699c33e1290fc027e61c37b0ef2a047143b5f658a27",
+   "sha256_lf": "61b9d42823eca7130e491699c33e1290fc027e61c37b0ef2a047143b5f658a27",
+   "git_blob_lf": "467ccfab924d31d1fe7ec70e4b6d8949ba3f02dd",
+   "bytes": 11813
+  }
+ },
+ "source_pin_rule": "a file matches if its raw sha256, its LF-normalised sha256 or the git blob id of its LF content equals the pin (hw_run checks every pin before anything else)"
+}

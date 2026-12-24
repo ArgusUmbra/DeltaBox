@@ -1,0 +1,26 @@
+{
+ "_doc": "SANITIZED TEST FIXTURE (not an operator record). Same schema as configs/control_003c_setup.json, which is operator-local and git-ignored; values are neutral placeholders with no site or location details.",
+ "assemblies": {
+  "REF": {
+   "antenna": "Telescopic dipole antenna assembly - REF-A",
+   "cable": "SMA coaxial feed cable, nominal 1 m - REF-A",
+   "position": "Test bench, left of USB hub; orientation not specified."
+  },
+  "SURV": {
+   "antenna": "Telescopic dipole antenna assembly - SURV-B",
+   "cable": "SMA coaxial feed cable, nominal 1 m - SURV-B",
+   "position": "Test bench, right of USB hub; orientation not specified."
+  }
+ },
+ "terminators": {
+  "1": "50-ohm SMA male RF terminator - TERM-1 (Reference SDR)",
+  "2": "50-ohm SMA male RF terminator - TERM-2 (Surveillance SDR)"
+ },
+ "receivers": {
+  "ref": "RTL-SDR - REF-SDR-A (USB-HUBA-P1)",
+  "surv": "RTL-SDR - SURV-SDR-B (USB-HUBA-OUTER-P2)"
+ },
+ "site": "Generic indoor test bench (fixture).",
+ "updated": "2026-01-01T00:00:00",
+ "revision": 1
+}

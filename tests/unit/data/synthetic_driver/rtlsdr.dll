@@ -1,0 +1,2 @@
+SYNTHETIC TEST STAND-IN. THIS IS NOT A DRIVER AND NOT A LIBRARY.
+Used by tests/unit/conftest.py when the locally built rtlsdr.dll is absent. See docs/TESTING.md.

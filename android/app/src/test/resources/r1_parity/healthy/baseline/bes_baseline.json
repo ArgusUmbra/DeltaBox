@@ -1,0 +1,209 @@
+{
+ "baseline_id": "fixture",
+ "frequencies": [
+  {
+   "hz": 88100000,
+   "receivers": {
+    "RX-A": {
+     "power_dbfs": {
+      "median": -30.0
+     },
+     "floor_dbfs_median": -75.0
+    },
+    "RX-B": {
+     "power_dbfs": {
+      "median": -33.0
+     },
+     "floor_dbfs_median": -76.0
+    }
+   }
+  },
+  {
+   "hz": 88300000,
+   "receivers": {
+    "RX-A": {
+     "power_dbfs": {
+      "median": -30.0
+     },
+     "floor_dbfs_median": -75.0
+    },
+    "RX-B": {
+     "power_dbfs": {
+      "median": -33.0
+     },
+     "floor_dbfs_median": -76.0
+    }
+   }
+  },
+  {
+   "hz": 88500000,
+   "receivers": {
+    "RX-A": {
+     "power_dbfs": {
+      "median": -30.0
+     },
+     "floor_dbfs_median": -75.0
+    },
+    "RX-B": {
+     "power_dbfs": {
+      "median": -33.0
+     },
+     "floor_dbfs_median": -76.0
+    }
+   }
+  },
+  {
+   "hz": 88700000,
+   "receivers": {
+    "RX-A": {
+     "power_dbfs": {
+      "median": -30.0
+     },
+     "floor_dbfs_median": -75.0
+    },
+    "RX-B": {
+     "power_dbfs": {
+      "median": -33.0
+     },
+     "floor_dbfs_median": -76.0
+    }
+   }
+  },
+  {
+   "hz": 88900000,
+   "receivers": {
+    "RX-A": {
+     "power_dbfs": {
+      "median": -30.0
+     },
+     "floor_dbfs_median": -75.0
+    },
+    "RX-B": {
+     "power_dbfs": {
+      "median": -33.0
+     },
+     "floor_dbfs_median": -76.0
+    }
+   }
+  },
+  {
+   "hz": 89100000,
+   "receivers": {
+    "RX-A": {
+     "power_dbfs": {
+      "median": -30.0
+     },
+     "floor_dbfs_median": -75.0
+    },
+    "RX-B": {
+     "power_dbfs": {
+      "median": -33.0
+     },
+     "floor_dbfs_median": -76.0
+    }
+   }
+  },
+  {
+   "hz": 89300000,
+   "receivers": {
+    "RX-A": {
+     "power_dbfs": {
+      "median": -30.0
+     },
+     "floor_dbfs_median": -75.0
+    },
+    "RX-B": {
+     "power_dbfs": {
+      "median": -33.0
+     },
+     "floor_dbfs_median": -76.0
+    }
+   }
+  },
+  {
+   "hz": 89500000,
+   "receivers": {
+    "RX-A": {
+     "power_dbfs": {
+      "median": -30.0
+     },
+     "floor_dbfs_median": -75.0
+    },
+    "RX-B": {
+     "power_dbfs": {
+      "median": -33.0
+     },
+     "floor_dbfs_median": -76.0
+    }
+   }
+  },
+  {
+   "hz": 89700000,
+   "receivers": {
+    "RX-A": {
+     "power_dbfs": {
+      "median": -30.0
+     },
+     "floor_dbfs_median": -75.0
+    },
+    "RX-B": {
+     "power_dbfs": {
+      "median": -33.0
+     },
+     "floor_dbfs_median": -76.0
+    }
+   }
+  },
+  {
+   "hz": 89900000,
+   "receivers": {
+    "RX-A": {
+     "power_dbfs": {
+      "median": -30.0
+     },
+     "floor_dbfs_median": -75.0
+    },
+    "RX-B": {
+     "power_dbfs": {
+      "median": -33.0
+     },
+     "floor_dbfs_median": -76.0
+    }
+   }
+  },
+  {
+   "hz": 90100000,
+   "receivers": {
+    "RX-A": {
+     "power_dbfs": {
+      "median": -30.0
+     },
+     "floor_dbfs_median": -75.0
+    },
+    "RX-B": {
+     "power_dbfs": {
+      "median": -33.0
+     },
+     "floor_dbfs_median": -76.0
+    }
+   }
+  },
+  {
+   "hz": 90300000,
+   "receivers": {
+    "RX-A": {
+     "power_dbfs": {
+      "median": -30.0
+     },
+     "floor_dbfs_median": -75.0
+    },
+    "RX-B": {
+     "power_dbfs": {
+      "median": -33.0
+     },
+     "floor_dbfs_median": -76.0
+    }
+   }
+  }
+ ]
+}

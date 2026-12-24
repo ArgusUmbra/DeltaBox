@@ -1,0 +1,127 @@
+{
+ "run_id": "hard_limits",
+ "receivers": {
+  "RX-A": {
+   "stats": {
+    "ring_capacity": 16777216,
+    "first_callback_ns": 999900000000
+   },
+   "delivery_timing": {
+    "per_second": {
+     "columns": [
+      "callbacks",
+      "max_gap_ms",
+      "min_gap_ms",
+      "late",
+      "max_ring_fill_bytes"
+     ],
+     "rows": [
+      [
+       63,
+       18.2,
+       13.8,
+       0,
+       0
+      ],
+      [
+       63,
+       18.2,
+       13.8,
+       0,
+       0
+      ],
+      [
+       63,
+       18.2,
+       13.8,
+       0,
+       0
+      ],
+      [
+       63,
+       18.2,
+       13.8,
+       0,
+       0
+      ],
+      [
+       63,
+       31.0,
+       13.8,
+       1,
+       0
+      ],
+      [
+       63,
+       18.2,
+       13.8,
+       0,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  "RX-B": {
+   "stats": {
+    "ring_capacity": 16777216,
+    "first_callback_ns": 999900000000
+   },
+   "delivery_timing": {
+    "per_second": {
+     "columns": [
+      "callbacks",
+      "max_gap_ms",
+      "min_gap_ms",
+      "late",
+      "max_ring_fill_bytes"
+     ],
+     "rows": [
+      [
+       63,
+       18.2,
+       13.8,
+       0,
+       0
+      ],
+      [
+       63,
+       18.2,
+       13.8,
+       0,
+       0
+      ],
+      [
+       63,
+       18.2,
+       13.8,
+       0,
+       0
+      ],
+      [
+       63,
+       18.2,
+       13.8,
+       0,
+       9000000
+      ],
+      [
+       63,
+       18.2,
+       13.8,
+       0,
+       0
+      ],
+      [
+       63,
+       18.2,
+       13.8,
+       0,
+       0
+      ]
+     ]
+    }
+   }
+  }
+ }
+}

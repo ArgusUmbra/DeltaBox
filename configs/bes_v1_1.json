@@ -1,0 +1,55 @@
+{
+ "_comment": "Baseline Environment Scan method 1.1 (Phase 008E stabilisation). Supersedes configs/bes_v1.json for NEW scans only; bes_v1.json is kept unchanged because the 008C/008D snapshots cite its SHA-256. Changes from 1.0: tri-state required checks (PASS / FAIL / UNAVAILABLE; unavailable never passes), a zero-spread guard, and the drift policy below. Every numeric threshold is carried over from 1.0 UNCHANGED (none was tuned on S1-S6) and remains PROVISIONAL. Status DRAFT: not operator-approved, so every verdict is provisional.",
+ "schema": "deltabox.bes.config/1",
+ "method_version": "deltabox.bes.method/1.1",
+ "status": "DRAFT_PREDECLARED_NOT_OPERATOR_APPROVED",
+ "cpi": {
+  "T_s": 2.0,
+  "grid": "frozen 003B CPI acceptance (dsp/cpi.valid_starts, 40 blocks, guard 20, hop 40)",
+  "max_cpis": 90,
+  "selection": "evenly spaced over the accepted starts: round(linspace(0, n-1, min(n, max_cpis)))",
+  "spectral_lines": false,
+  "spectral_lines_note": "discriminate.spectral is not run in v1 (about 19 s per 2 s CPI); spectral_line_count is reported UNAVAILABLE"
+ },
+ "occupancy": {
+  "segment_s": 1.0,
+  "segment_stride": 5,
+  "nfft": 1024,
+  "threshold_db_over_median": 10.0,
+  "exclude_dc_hz": 3000,
+  "max_abs_offset_fraction_of_rate": 0.4
+ },
+ "workers": 6,
+ "rules": {
+  "missing_data": "Each required check is PASS (measured and within the rule), FAIL (measured and outside it) or UNAVAILABLE (not measured). Over receivers: any measured FAIL gives FAIL; otherwise any UNAVAILABLE gives UNAVAILABLE; otherwise PASS. An UNAVAILABLE required check gives NOT_FIT with the reason 'unavailable', never a pass.",
+  "required": {
+   "raw_manifest_verified": true,
+   "recording_status_complete": true,
+   "rate_readback_matches": true,
+   "frequency_readback_matches": true,
+   "gain_readback_matches": true,
+   "tuner": "R820T",
+   "agc_off": true,
+   "pll_locked_after_tune": true,
+   "no_pinned_segments": true,
+   "clip_frac_max": 0.0001,
+   "no_recorder_loss": true,
+   "no_producer_drops": true,
+   "gaps_over_queue_max": 0,
+   "station_present_all_segments": true,
+   "setup_matches_recording": true
+  },
+  "fit": {"sync_valid_fraction_min": 0.80, "baseline_ready": true},
+  "caveats": {"sync_valid_fraction_min": 0.50, "assessable_cpis_min": 30},
+  "drift_screen": {
+   "policy": "deltabox.bes.drift_policy/1.1",
+   "threshold_status": "PROVISIONAL_NOT_VALIDATED",
+   "abs_robust_z_threshold": 5.0,
+   "metrics": ["coherence_db", "residual_db_rel_direct", "static_near_db", "static_far_db", "background_near_db", "background_far_db"],
+   "zero_spread": "if the prior baseline's MAD is zero or non-finite, or a median is non-finite, the score is UNAVAILABLE: it is never flagged and never counted as within the threshold",
+   "effect": "A screen exceedance is a recorded measurement note. It does NOT establish environmental drift, does NOT invalidate or replace any baseline, does NOT recommend a new BES automatically, and flagged intervals are never learned from. Whether anything physical changed is UNKNOWN unless the operator documents a change.",
+   "established_invalidation_triggers": "Any change of a fingerprint field (station, centre frequency, rate, offset, gain, roles, receiver identity or USB port, hub, dongle, antenna, cable, placement, sweep configuration, declared separation, or processing) gives a new fingerprint: the old baseline is never compared or reused, and a new BES is required.",
+   "evidence": "Phase 008D: the 1.0 advisory flagged 15 of 30 S1-S6 session pairs under a declared-unchanged setup and missed the largest between-session shift; see phase6_task008d_bes_validation/part3_cross_session"
+  }
+ }
+}

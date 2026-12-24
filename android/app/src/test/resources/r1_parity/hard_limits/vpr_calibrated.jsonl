@@ -1,0 +1,3 @@
+{"slot": 11, "thresholds": {"z": {"AB": 5.0}}, "change_db": {"AB": 4.0}}
+{"slot": 12, "thresholds": {"z": {"A": 6.0, "B": 5.0}}, "change_db": {"A": 3.5, "B": 4.0}}
+{"slot": 13, "thresholds": {"z": {"A": 6.0, "B": 5.0}}, "change_db": {"A": 3.5, "B": -4.0}}

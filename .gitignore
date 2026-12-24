@@ -1,0 +1,101 @@
+# Python environment and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Driver build tree: upstream source copies and build outputs
+# (provenance, hashes and build steps are recorded in drivers/*/PROVENANCE.txt)
+drivers/_src/
+drivers/_build/
+*.dll
+*.exe
+*.lib
+*.a
+*.o
+*.obj
+*.pdb
+!tests/unit/data/synthetic_driver/rtlsdr.dll
+
+# Upstream source clones (pinned commits and checkout steps in THIRD_PARTY.md)
+third_party/
+
+# Raw recordings and all raw-run metadata (Phase 4 audit: RAW evidence is kept locally only; the Phase 1-2 manifests
+# committed earlier stay tracked, ignore rules do not untrack them)
+results/raw/
+*.u8
+*.cu8
+*.cs8
+*.cf32
+*.iq
+*.npz
+*.npy
+
+# Generated audio renders (re-create with `deltabox-bench render <run_id>`)
+*.wav
+
+# Credentials and local environment
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+credentials*.json
+secrets*.json
+
+# Editor / OS / machine-specific
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.log
+
+# Private receiver-location artefacts and private inputs (never commit)
+results/processed/**/private/
+private_input*
+
+# Operator-local site / setup configuration (tests use tests/fixtures/control_003c_setup.sanitized.json)
+configs/control_003c_setup.json
+configs/*.local.json
+configs/site*.json
+
+# External third-party datasets (ADS-B tracks, registry and flight pages): local only, provenance in SHA256SUMS
+data/external/
+
+# Generated processed evidence: kept locally.  Already-tracked Phase 1-2 summaries stay tracked.
+# Exception: the frozen 003B calibration cited by configs/control_003c_protocol*.json (documented artefact).
+results/processed/*
+!results/processed/phase4_task003b/
+results/processed/phase4_task003b/*
+!results/processed/phase4_task003b/calibrate/
+results/processed/phase4_task003b/calibrate/*
+!results/processed/phase4_task003b/calibrate/calibration.json
+!results/processed/phase4_task003b/calibrate/README.md
+
+# Android packages and signing material (never commit)
+*.apk
+*.aab
+*.apks
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+google-services.json
+
+# Local AI-agent files
+.claude/
+.codex/
+CLAUDE.local.md

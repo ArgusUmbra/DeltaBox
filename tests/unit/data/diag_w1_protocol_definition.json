@@ -1,0 +1,133 @@
+{
+ "schema": "deltabox.android.protocol/1",
+ "protocol": "DIAG-W1",
+ "status": "DIAGNOSTIC (Phase 010W): the operator approves the exact variant before each run; not an acceptance or detection protocol",
+ "session_schema": "deltabox.android.m3_dual_sweep/1",
+ "purpose": "controlled reproduction of the RX-B transient deaf dwell after 90.3 -> 90.5 MHz; distinguishes H1a (inherited fine-tune / divider state), H1b (unlock or band instability after the lock check) and H1c (locked, inadequate output) with passive tuner-state telemetry and continuous raw IQ",
+ "acquisition": {
+  "sample_rate": 1024000,
+  "gain_tenth_db": 37,
+  "agc": false,
+  "usb_buf_num": 32,
+  "usb_buf_len": 32768,
+  "dwell_ms": 200,
+  "settle_ms": 10,
+  "receivers": "both, the same sequence at the same planned instants",
+  "record": "both receivers, raw u8 IQ, stream byte 0 to stream_ms - 2000 ms",
+  "block_samples": 10240,
+  "fft_size": 1024,
+  "deemphasis_us": 75.0,
+  "audio_source": "RX-A",
+  "unchanged_from": "M3-DS1"
+ },
+ "variants": {
+  "W1-A": {
+   "sequence_hz": [
+    89900000,
+    90100000,
+    90300000,
+    90500000,
+    90700000,
+    90900000
+   ],
+   "stream_ms": 120000,
+   "purpose": "ascending 89.9-90.9 MHz: 100 transitions 90.3 -> 90.5 per receiver (reproduction, rate)"
+  },
+  "W1-B": {
+   "sequence_hz": [
+    90900000,
+    90700000,
+    90500000,
+    90300000,
+    90100000,
+    89900000
+   ],
+   "stream_ms": 120000,
+   "purpose": "descending 90.9-89.9 MHz: 90.7 -> 90.5 and 90.5 -> 90.3 (tuning direction)"
+  },
+  "W1-C": {
+   "sequence_hz": [
+    88100000,
+    90500000,
+    107900000,
+    90500000,
+    90300000,
+    90500000
+   ],
+   "stream_ms": 120000,
+   "purpose": "90.5 MHz after 88.1, 107.9 and 90.3 MHz, 100 each (is the 90.3 MHz state needed?)"
+  },
+  "W1-D": {
+   "sequence_hz": [
+    90300000,
+    90700000,
+    90300000,
+    91100000,
+    90300000,
+    90100000
+   ],
+   "stream_ms": 120000,
+   "purpose": "90.3 MHz followed by 90.7, 91.1 and 90.1 MHz, 100 each (is 90.5 MHz special?)"
+  },
+  "W1-T": {
+   "sequence_hz": [
+    89900000,
+    90100000,
+    90300000,
+    90500000,
+    90700000,
+    90900000
+   ],
+   "stream_ms": 300000,
+   "purpose": "W1-A for 300 s under a declared thermal condition (run COLD and WARM)"
+  }
+ },
+ "operator_declarations": {
+  "rx_a_physical_label": "label of the dongle at the RX-A USB position (required)",
+  "rx_b_physical_label": "label of the dongle at the RX-B USB position (required, different)",
+  "thermal_condition": [
+   "COLD",
+   "WARM",
+   "UNSPECIFIED"
+  ],
+  "identity_rule": "both dongles report serial 00000001: roles are bound to USB bus/address; the physical dongle is the operator's declaration, never inferred and never swapped by the app"
+ },
+ "criteria": {
+  "unchanged": {
+   "min_delivered_ratio": 0.999,
+   "max_callback_gap_ms": 30.0,
+   "min_slot_fraction": 0.95,
+   "max_lateness_ms_p99": 20.0,
+   "min_valid_fraction": 0.3,
+   "min_block_fraction": 0.98,
+   "min_audio_written_fraction": 0.9,
+   "dsp_required_x_realtime": 3.0
+  },
+  "proposed": {
+   "max_request_skew_ms_p99": 5.0,
+   "max_completion_skew_ms_p99": 15.0,
+   "min_shared_slot_fraction": 0.9,
+   "min_median_overlap_ms": 80.0,
+   "max_missed_slots": 0,
+   "max_failed_retunes": 0
+  }
+ },
+ "analysis": [
+  "verify_android_dual_sweep_session.py (acquisition, M3-DS1 criteria)",
+  "verify_android_receiver_health.py (DH-1 / DH-2, tuner_state decode; proposed, not a gate)"
+ ],
+ "not_in_scope": "no PLL workaround, no retune change, no automatic recovery, no gain or timing change",
+ "limitations": [
+  "the receivers have independent sample clocks: no phase coherence or sample-level alignment is established",
+  "slot timing is software scheduling on one phone clock; actual retune completion is measured, not assumed",
+  "block times are estimated from each receiver's callback anchor (about one USB transfer of uncertainty)",
+  "power differences between receivers include antenna, gain, cable, oscillator and USB effects; they do not by themselves indicate a source, its distance, or anything beyond ordinary RF propagation",
+  "DH-1 needs plan neighbours 200 kHz apart: it applies to W1-A, W1-B and W1-T; W1-C and W1-D need per-frequency comparison",
+  "the R2 'VCO band' reading and any LO implied by a divider change are hypotheses, not documented tuner behaviour"
+ ],
+ "applies_to": {
+  "phone_model": "Pixel 8 Pro",
+  "receivers": "2 x RTL-SDR Blog V3 (R820T)",
+  "usb": "powered USB hub (operator-declared)"
+ }
+}

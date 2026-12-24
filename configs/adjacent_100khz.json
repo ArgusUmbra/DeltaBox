@@ -1,0 +1,2 @@
+{"_doc": "deltabox-bench settle --device RX-B --config configs/adjacent_100khz.json : paced 100 kHz steps with IQ capture for RF settling",
+ "rate": 2048000, "dwell": 0.15, "patterns": "adj100", "repeats": 20, "gain": "auto"}

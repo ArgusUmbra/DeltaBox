@@ -1,0 +1,30 @@
+[project]
+name = "deltabox"
+version = "0.1.0"
+description = "DeltaBox research and verification tools"
+license = { text = "GPL-3.0-or-later" }
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "matplotlib>=3.7", "psutil>=5.9"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+deltabox-bench = "deltabox.cli:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = ["hardware: needs connected RTL-SDR receivers (run with -m hardware)"]
+addopts = "-m 'not hardware'"
+# Phase 009N: a passing test's tmp_path is removed at its teardown; keep one session.  This does not bound disk use
+# on its own (module-scope mktemp folders, read-only files and %TEMP% writes survive): bulk runs use deltabox-test.cmd.
+tmp_path_retention_policy = "failed"
+tmp_path_retention_count = 1

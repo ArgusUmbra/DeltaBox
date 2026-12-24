@@ -1,0 +1,12 @@
+{
+ "verifier": "fixture stub",
+ "verdict": "FAIL",
+ "criteria": {
+  "rx_a": {
+   "late_callbacks_zero": false
+  },
+  "synchronisation": {
+   "overlap": true
+  }
+ }
+}

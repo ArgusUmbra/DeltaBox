@@ -1,0 +1,11 @@
+# The frozen Stage A protocol is identified by the SHA-256 of its exact bytes: never convert its line endings.
+results/processed/phase7_task009a_v5_safety_audit_stage_a/part8_protocol/HW_PROTOCOL_V5_STAGE_A_DBX-DESK-02.json -text
+# Shell scripts run under bash (also Git Bash on Windows): keep LF on every checkout.
+*.sh text eol=lf
+android/gradlew text eol=lf
+# Files whose exact bytes are pinned or compared by tests: LF on every checkout.
+configs/bes_v1.json text eol=lf
+configs/control_003c_protocol.json text eol=lf
+src/deltabox/sweep/engine.py text eol=lf
+android/app/src/test/resources/r1_parity/** text eol=lf
+tests/unit/data/synthetic_driver/rtlsdr.dll text eol=lf

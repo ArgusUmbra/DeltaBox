@@ -1,0 +1,49 @@
+{
+ "_comment": "Baseline Environment Scan v1: method configuration and acceptance rules. Predeclared in Phase 008C BEFORE the first BES run; its SHA-256 is embedded in every snapshot. Status DRAFT: not yet operator-approved, so every verdict is provisional. Never tune these values on the session being judged.",
+ "schema": "deltabox.bes.config/1",
+ "method_version": "deltabox.bes.method/1.0",
+ "status": "DRAFT_PREDECLARED_NOT_OPERATOR_APPROVED",
+ "cpi": {
+  "T_s": 2.0,
+  "grid": "frozen 003B CPI acceptance (dsp/cpi.valid_starts, 40 blocks, guard 20, hop 40)",
+  "max_cpis": 90,
+  "selection": "evenly spaced over the accepted starts: round(linspace(0, n-1, min(n, max_cpis)))",
+  "spectral_lines": false,
+  "spectral_lines_note": "discriminate.spectral is not run in v1 (about 19 s per 2 s CPI); spectral_line_count is reported UNAVAILABLE"
+ },
+ "occupancy": {
+  "segment_s": 1.0,
+  "segment_stride": 5,
+  "nfft": 1024,
+  "threshold_db_over_median": 10.0,
+  "exclude_dc_hz": 3000,
+  "max_abs_offset_fraction_of_rate": 0.4
+ },
+ "workers": 6,
+ "rules": {
+  "required": {
+   "raw_manifest_verified": true,
+   "recording_status_complete": true,
+   "rate_readback_matches": true,
+   "frequency_readback_matches": true,
+   "gain_readback_matches": true,
+   "tuner": "R820T",
+   "agc_off": true,
+   "pll_locked_after_tune": true,
+   "no_pinned_segments": true,
+   "clip_frac_max": 0.0001,
+   "no_recorder_loss": true,
+   "no_producer_drops": true,
+   "gaps_over_queue_max": 0,
+   "station_present_all_segments": true,
+   "setup_matches_recording": true
+  },
+  "fit": {"sync_valid_fraction_min": 0.80, "baseline_ready": true},
+  "caveats": {"sync_valid_fraction_min": 0.50, "assessable_cpis_min": 30},
+  "drift_advisory": {
+   "abs_robust_z_max": 5.0,
+   "metrics": ["coherence_db", "residual_db_rel_direct", "static_near_db", "static_far_db", "background_near_db", "background_far_db"],
+   "effect": "ADVISORY: recommends a new BES; never replaces the operator's declaration and never edits a BES"
+  }
+ }
+}

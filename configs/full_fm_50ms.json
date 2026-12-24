@@ -1,0 +1,4 @@
+{"_doc": "deltabox-bench hybrid --config configs/full_fm_50ms.json : two-receiver hybrid sweep 88.0-108.0 MHz, 100 kHz, 50 ms, up then down",
+ "arch": "hybrid", "receivers": "RX-A,RX-B", "rate": 1024000, "start": "88.0", "stop": "108.0", "step_khz": "100",
+ "direction": "bounce", "passes": 2, "dwell": 0.05, "policy": "record", "ready_margin_ms": 30,
+ "channel_half_khz": 100, "usable_fraction": 0.8, "dc_guard_khz": 0, "gain": "auto"}

@@ -1,0 +1,72 @@
+{
+ "schema": "deltabox.android.protocol/1",
+ "protocol": "M3-DS1",
+ "status": "PROPOSED (operator approval required before any verdict is final)",
+ "session_schema": "deltabox.android.m3_dual_sweep/1",
+ "architecture": "synchronised dual sweep: RX-A and RX-B follow one immutable plan, each retuned by its own worker at the same planned instant; independent raw IQ; comparison only where both hold valid samples of the same frequency at overlapping times",
+ "acquisition": {
+  "sample_rate": 1024000,
+  "gain_tenth_db": 37,
+  "agc": false,
+  "usb_buf_num": 32,
+  "usb_buf_len": 32768,
+  "stream_ms": 60000,
+  "record_start_bytes": 20480000,
+  "record_bytes": 40960000,
+  "sweep": {
+   "start_hz": 88100000,
+   "stop_hz": 107900000,
+   "step_hz": 200000,
+   "dwell_ms": 200,
+   "settle_ms": 10,
+   "order": "ascending, cyclic",
+   "receivers": "both"
+  },
+  "block_samples": 10240,
+  "fft_size": 1024,
+  "deemphasis_us": 75.0,
+  "audio_source": "RX-A"
+ },
+ "overlap_rule": {
+  "exclusion_after_ack": "2 USB transfers + settle_ms (unchanged from M2)",
+  "block_time_guard": "1 USB transfer",
+  "min_overlap_ms": 50.0,
+  "min_blocks_per_receiver": 3,
+  "max_start_lateness_ms": 50.0
+ },
+ "criteria": {
+  "unchanged": {
+   "min_delivered_ratio": 0.999,
+   "max_callback_gap_ms": 30.0,
+   "min_slot_fraction": 0.95,
+   "max_lateness_ms_p99": 20.0,
+   "min_valid_fraction": 0.3,
+   "min_block_fraction": 0.98,
+   "min_audio_written_fraction": 0.9,
+   "dsp_required_x_realtime": 3.0
+  },
+  "proposed": {
+   "max_request_skew_ms_p99": 5.0,
+   "max_completion_skew_ms_p99": 15.0,
+   "min_shared_slot_fraction": 0.9,
+   "min_median_overlap_ms": 80.0,
+   "max_missed_slots": 0,
+   "max_failed_retunes": 0
+  }
+ },
+ "diagnostics": {
+  "retune_ms_p99_reference": 30.0,
+  "note": "single-receiver M2/M2.1 reference; reported per receiver, not a criterion of this protocol"
+ },
+ "limitations": [
+  "the receivers have independent sample clocks: no phase coherence or sample-level alignment is established",
+  "slot timing is software scheduling on one phone clock; actual retune completion is measured, not assumed",
+  "block times are estimated from each receiver's callback anchor (about one USB transfer of uncertainty)",
+  "power differences between receivers include antenna, gain, cable, oscillator and USB effects; they do not by themselves indicate a source, its distance, or anything beyond ordinary RF propagation"
+ ],
+ "applies_to": {
+  "phone_model": "Pixel 8 Pro",
+  "receivers": "2 x RTL-SDR Blog V3 (R820T)",
+  "usb": "powered USB hub (operator-declared)"
+ }
+}
